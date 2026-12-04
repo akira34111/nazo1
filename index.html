@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171a2b">
+  <title>放課後の鍵探し</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <main class="game-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">放課後ミステリー</p>
+        <h1>放課後の鍵探し</h1>
+      </div>
+      <div class="timer" aria-live="polite">
+        <span>制限時間</span>
+        <strong id="timer">30:00</strong>
+      </div>
+    </header>
+
+    <section id="start-screen" class="panel start-screen">
+      <div class="case-number">CASE #016</div>
+      <h2>校舎の鍵を見つけ出せ</h2>
+      <p class="intro">
+        放課後の部室に置かれた謎の紙。<br>
+        5つの謎を解き、鍵が隠された場所を特定しよう。
+      </p>
+      <button id="start-button" class="primary-button">捜査を開始する</button>
+    </section>
+
+    <section id="game-screen" class="game-layout" hidden>
+      <aside class="progress-card">
+        <p class="progress-label">捜査の進行</p>
+        <ol id="progress-list">
+          <li data-step="0"><span>01</span>図書室の棚</li>
+          <li data-step="1"><span>02</span>教室の時計</li>
+          <li data-step="2"><span>03</span>黒板の暗号</li>
+          <li data-step="3"><span>04</span>体育館のカード</li>
+          <li data-step="4"><span>05</span>保健室のカード</li>
+          <li data-step="5"><span>B</span>校舎の鍵</li>
+        </ol>
+      </aside>
+
+      <section class="panel puzzle-card">
+        <div class="puzzle-meta">
+          <span id="puzzle-kicker">謎1 / 6</span>
+          <span id="puzzle-location">図書室</span>
+        </div>
+        <h2 id="puzzle-title"></h2>
+        <div id="puzzle-story" class="puzzle-story"></div>
+        <div id="puzzle-content" class="puzzle-content"></div>
+
+        <div class="answer-area">
+          <label id="answer-label" for="answer-input">答えを入力</label>
+          <div class="answer-row">
+            <input id="answer-input" type="text" autocomplete="off" placeholder="答えを入力">
+            <button id="submit-button" class="primary-button">確認</button>
+          </div>
+          <p id="feedback" class="feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="action-row">
+          <button id="hint-button" class="text-button">ヒントを見る</button>
+          <button id="back-button" class="text-button" hidden>前の謎に戻る</button>
+        </div>
+        <div id="hint-box" class="hint-box" hidden></div>
+      </section>
+    </section>
+
+    <section id="result-screen" class="panel result-screen" hidden>
+      <div class="seal" aria-hidden="true">解</div>
+      <p class="eyebrow">事件解決</p>
+      <h2 id="result-title">謎を解き明かした</h2>
+      <p id="result-message"></p>
+      <div class="result-stats">
+        <div><span>所要時間</span><strong id="result-time">-</strong></div>
+        <div><span>ヒント使用</span><strong id="result-hints">0回</strong></div>
+      </div>
+      <button id="restart-button" class="primary-button">もう一度遊ぶ</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
